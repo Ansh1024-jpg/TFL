@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey, JSON
 from sqlalchemy.orm import relationship
-from datetime import datetime
+from datetime import datetime, timezone
 from .database import Base
 
 class Application(Base):
@@ -9,10 +9,10 @@ class Application(Base):
     id = Column(Integer, primary_key=True, index=True)
     applicant_name = Column(String, index=True, nullable=True)
     status = Column(String, default="Pending") # Pending, Processing, Approved, Review, Rejected
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
     
-    documents = relationship("Document", back_populates="application")
-    validation_results = relationship("ValidationResult", back_populates="application", uselist=False)
+    documents = relationship("Document", back_populates="application", cascade="all, delete-orphan")
+    validation_results = relationship("ValidationResult", back_populates="application", uselist=False, cascade="all, delete-orphan")
 
 class Document(Base):
     __tablename__ = "documents"
@@ -22,7 +22,7 @@ class Document(Base):
     document_type = Column(String) # License, Passport, AddressProof
     file_path = Column(String)
     extracted_data = Column(JSON, nullable=True)
-    uploaded_at = Column(DateTime, default=datetime.utcnow)
+    uploaded_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     application = relationship("Application", back_populates="documents")
 
@@ -33,6 +33,9 @@ class ValidationResult(Base):
     application_id = Column(Integer, ForeignKey("applications.id"))
     decision = Column(String) # Approved, Review, Rejected
     detailed_report = Column(JSON)
-    validated_at = Column(DateTime, default=datetime.utcnow)
+    sections_report = Column(JSON, nullable=True)
+    markdown_summary = Column(String, nullable=True)
+    report_pdf_path = Column(String, nullable=True)
+    validated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     application = relationship("Application", back_populates="validation_results")
