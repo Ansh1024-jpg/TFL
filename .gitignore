@@ -27,3 +27,4 @@ backend/uploads/*
 samples/*
 !samples/.gitkeep
 test_data/
+*.stackdump
