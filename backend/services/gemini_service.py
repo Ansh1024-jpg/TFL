@@ -7,7 +7,9 @@ load_dotenv()
 
 genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
-model = genai.GenerativeModel('gemini-3-flash-preview')
+# Allow overriding the model via env var; defaults to the free-tier-eligible model
+_MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
+model = genai.GenerativeModel(_MODEL_NAME)
 
 async def extract_document_info(file_path: str, document_type: str):
     """
