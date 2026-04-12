@@ -21,6 +21,11 @@ dist-ssr/
 .DS_Store
 Thumbs.db
 
+# Claude Code / tooling
+.claude/
+.plan/
+frontend/.claude/
+
 # Project specific
 backend/uploads/*
 !backend/uploads/.gitkeep
