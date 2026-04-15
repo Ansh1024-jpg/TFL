@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.env
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Database
+*.db
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code / tooling
+.claude/
+.plan/
+frontend/.claude/
+
+# Project specific
+backend/uploads/*
+!backend/uploads/.gitkeep
+*.stackdump
