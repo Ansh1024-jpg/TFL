@@ -1,0 +1,35 @@
+# ── Secrets ────────────────────────────────────────────────
+.env
+*.env
+
+# ── Python ─────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+wheels/
+
+# ── Database & runtime data ─────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Uploads & generated reports (runtime artefacts) ────────
+backend/uploads/
+
+# ── Node / frontend ─────────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ── OS / editor ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
